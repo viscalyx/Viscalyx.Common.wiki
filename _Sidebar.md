@@ -2,9 +2,13 @@
 
 ### Commands
 
-- [ConvertTo-DiffString](ConvertTo-DiffString)
+- [ConvertTo-AnsiSequence](ConvertTo-AnsiSequence)
+- [ConvertTo-DifferenceString](ConvertTo-DifferenceString)
 - [Get-NumericalSequence](Get-NumericalSequence)
-- [Out-Diff](Out-Diff)
+- [Get-PSReadLineHistory](Get-PSReadLineHistory)
+- [New-SamplerGitHubReleaseTag](New-SamplerGitHubReleaseTag)
+- [Out-Difference](Out-Difference)
+- [Pop-VMLatestSnapShot](Pop-VMLatestSnapShot)
 - [Remove-History](Remove-History)
 - [Remove-PSHistory](Remove-PSHistory)
 - [Remove-PSReadLineHistory](Remove-PSReadLineHistory)
