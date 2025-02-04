@@ -11,7 +11,7 @@ Out-Difference [-Reference] <String[]> [-Difference] <String[]> [[-EqualIndicato
  [[-ReferenceLabel] <String>] [[-DifferenceLabel] <String>] [-NoColumnHeader] [-NoLabels]
  [[-ReferenceLabelAnsi] <String>] [[-DifferenceLabelAnsi] <String>] [[-ColumnHeaderAnsi] <String>]
  [[-ColumnHeaderResetAnsi] <String>] [[-EncodingType] <String>] [-ConcatenateArray]
- [[-ConcatenateChar] <String>] [<CommonParameters>]
+ [[-ConcatenateChar] <String>] [-NoHexOutput] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -26,7 +26,7 @@ to customize the indicators, labels, and formatting of the output.
 ```
 $reference = "apple", "banana", "cherry"
 $difference = "apple", "orange", "cherry"
-Out-Difference -Reference $reference -Difference $difference -EqualIndicator '' -ReferenceLabel 'Reference:' -DifferenceLabel 'Difference:' -ConcatenateArray -ConcatenateChar ''
+Out-Difference -Reference $reference -Difference $difference -EqualIndicator '' -ReferenceLabel 'Reference:' -DifferenceLabel 'Difference:' -ConcatenateArray -ConcatenateChar '' -NoHexOutput
 ```
 
 ## PARAMETERS
@@ -199,6 +199,21 @@ Accept wildcard characters: False
 
 ### -NoColumnHeader
 Indicates whether to exclude the column header from the output.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoHexOutput
+Specifies whether to omit the hex columns and output only the character groups.
 
 ```yaml
 Type: SwitchParameter

@@ -11,7 +11,7 @@ ConvertTo-DifferenceString [-ReferenceString] <String> [-DifferenceString] <Stri
  [[-EqualIndicator] <String>] [[-NotEqualIndicator] <String>] [[-HighlightStart] <String>]
  [[-HighlightEnd] <String>] [[-ReferenceLabel] <String>] [[-DifferenceLabel] <String>] [-NoColumnHeader]
  [-NoLabels] [[-ReferenceLabelAnsi] <String>] [[-DifferenceLabelAnsi] <String>] [[-ColumnHeaderAnsi] <String>]
- [[-ColumnHeaderResetAnsi] <String>] [[-EncodingType] <String>] 
+ [[-ColumnHeaderResetAnsi] <String>] [[-EncodingType] <String>] [-NoHexOutput]
  [<CommonParameters>]
 ```
 
@@ -187,6 +187,22 @@ Accept wildcard characters: False
 
 ### -NoColumnHeader
 Specifies whether to exclude the column header from the output.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoHexOutput
+Specifies whether to omit the hex columns and output only the character
+groups.
 
 ```yaml
 Type: SwitchParameter
