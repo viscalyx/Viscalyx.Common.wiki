@@ -2,7 +2,7 @@
 
 ### General
 
-- [Patching_PowerShell_Modules](Patching_PowerShell_Modules)
+- [Patching-PowerShell-Modules](Patching-PowerShell-Modules)
 
 ### Commands
 
