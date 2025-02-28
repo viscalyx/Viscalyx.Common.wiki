@@ -1,5 +1,3 @@
-# Patching PowerShell Modules
-
 PowerShell modules are a fantastic way to organize and share reusable code.
 However, there are times when you might need to make a small change to a module
 without directly modifying its original source. This is especially useful when
@@ -128,7 +126,6 @@ This will output the needed JSON for the json file:
 
 <!-- markdownlint-disable MD013 - Line length -->
 ```powershell
-# The code we use to replace the original content between start offset and end offset.
 $patchCode = '@{
             Prerelease    = $BuildInfo.SemVer.Split("+")[0].Split("-", 2)[1]
             BuildMetadata = $BuildInfo.SemVer.Split("+", 2)[1]
@@ -137,7 +134,6 @@ $patchCode = '@{
             }
         }'
 
-# Use an ordered hashtable so that the JSON output has the same order.
 $patchObject = [ordered] @{
     ModuleName      = 'ModuleBuilder'
     ModuleVersion   = "3.1.7"
@@ -159,7 +155,6 @@ $patchObject = [ordered] @{
     )
 }
 
-# Ensuring it's treated as an array. This works in both PowerShell 5.1 and 7.x.
 ConvertTo-Json -InputObject @($patchObject) -Depth 10 |
     Out-File -FilePath './patches/ModuleBuilder_3.1.7_patch.json' -Encoding 'utf8' -NoClobber
 ```
@@ -244,3 +239,4 @@ Patching PowerShell modules can be a useful technique for making targeted
 changes without directly modifying the original module files. By following
 these steps, you can effectively apply patches to enhance or fix installed
 modules.
+
