@@ -5,9 +5,9 @@ Runs Pester tests using a job-based approach.
 
 ```
 Invoke-PesterJob [[-Path] <String[]>] [-RootPath <String>] [-Tag <String[]>] [-ModuleName <String>]
- [-Output <String>] [[-CodeCoveragePath] <String[]>] [-SkipCodeCoverage] [-PassThru] [-ShowError] [-SkipRun]
- [-BuildScriptPath <String>] [-BuildScriptParameter <Hashtable>] 
- [<CommonParameters>]
+ [-Output <String>] [[-CodeCoveragePath] <String[]>] [-SkipCodeCoverage] [-PassThru] [-EnableSourceLineMapping]
+ [-FilterCodeCoverageResult <String[]>] [-ShowError] [-SkipRun] [-BuildScriptPath <String>]
+ [-BuildScriptParameter <Hashtable>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -19,8 +19,8 @@ Its primary purpose is to run Pester tests in a separate job to avoid polluting
 the current session with PowerShell classes and project specific assemblies
 which can cause issues when building the project.
 
-It is helpful for projects based on the Sampler project template, but it can
-also be used for other projects.
+It is most helpful for projects based on the Sampler project template, but it
+can also be used for other projects.
 
 ## EXAMPLES
 
@@ -70,6 +70,39 @@ Invoke-PesterJob @invokePesterJobParameters
 
 Runs the discovery phase on all the Pester tests files located in the
 'tests/Unit' folder and outputs the Pester result object.
+
+### EXAMPLE 4
+```
+Invoke-PesterJob -Path './tests/Unit' -EnableSourceLineMapping -FilterCodeCoverageResult 'Get-Something'
+```
+
+Runs Pester tests located in the 'tests/Unit' folder with source line
+mapping enabled.
+After running, automatically processes and returns all
+commands that were missed for functions or classes matching 'Get-Something'
+with a reference to the SourceLineNumber in SourceFile.
+
+### EXAMPLE 5
+```
+Invoke-PesterJob -Path './tests/Unit' -EnableSourceLineMapping -FilterCodeCoverageResult @('Get-*', 'Set-*')
+```
+
+Runs Pester tests located in the 'tests/Unit' folder with source line
+mapping enabled.
+After running, automatically processes and returns all
+commands that were missed for functions or classes matching either 'Get-*'
+or 'Set-*' patterns with a reference to the SourceLineNumber in SourceFile.
+
+### EXAMPLE 6
+```
+Invoke-PesterJob -Path './tests/Unit' -EnableSourceLineMapping
+```
+
+Runs Pester tests located in the 'tests/Unit' folder with source line
+mapping enabled.
+After running, automatically processes and returns all
+commands that were missed with a reference to the SourceLineNumber in
+SourceFile for all functions and classes.
 
 ## PARAMETERS
 
@@ -128,6 +161,47 @@ Aliases:
 
 Required: False
 Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EnableSourceLineMapping
+Indicates whether to enable source line mapping for code coverage results.
+When enabled, this feature maps code coverage lines from the built module
+files back to their corresponding lines in the source files using ModuleBuilder's
+Convert-LineNumber command.
+This also automatically enables the PassThru
+parameter as it is required for this feature.
+Requires ModuleBuilder module
+to be available.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -FilterCodeCoverageResult
+Specifies one or more filter patterns for code coverage results when EnableSourceLineMapping
+is used.
+The patterns support wildcards and are used to filter commands by
+function or class name.
+If not specified, all missed lines are returned.
+
+```yaml
+Type: String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -303,6 +377,10 @@ This function requires the Pester module to be imported.
 If the module is
 not available, it will attempt to run the build script to ensure the
 required modules are available in the session.
+
+When EnableSourceLineMapping is used, the ModuleBuilder module is required
+unless running in a Sampler project environment where it is assumed to be
+available.
 
 ## RELATED LINKS
 
