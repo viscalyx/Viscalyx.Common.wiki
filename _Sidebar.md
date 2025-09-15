@@ -6,9 +6,12 @@
 
 ### Commands
 
+- [Assert-IPv4Address](Assert‑IPv4Address)
 - [ConvertTo-AnsiSequence](ConvertTo‑AnsiSequence)
+- [ConvertTo-AnsiString](ConvertTo‑AnsiString)
 - [ConvertTo-DifferenceString](ConvertTo‑DifferenceString)
 - [ConvertTo-RelativePath](ConvertTo‑RelativePath)
+- [Get-LinkLayerAddress](Get‑LinkLayerAddress)
 - [Get-ModuleByVersion](Get‑ModuleByVersion)
 - [Get-ModuleFileSha](Get‑ModuleFileSha)
 - [Get-ModuleVersion](Get‑ModuleVersion)
@@ -23,5 +26,8 @@
 - [Remove-History](Remove‑History)
 - [Remove-PSHistory](Remove‑PSHistory)
 - [Remove-PSReadLineHistory](Remove‑PSReadLineHistory)
+- [Resolve-DnsName](Resolve‑DnsName)
+- [Send-WakeOnLan](Send‑WakeOnLan)
 - [Split-StringAtIndex](Split‑StringAtIndex)
 - [Test-FileHash](Test‑FileHash)
+- [Test-IPv4Address](Test‑IPv4Address)
