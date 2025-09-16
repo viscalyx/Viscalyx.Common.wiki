@@ -12,6 +12,7 @@
 - [ConvertTo-DifferenceString](ConvertTo‑DifferenceString)
 - [ConvertTo-RelativePath](ConvertTo‑RelativePath)
 - [Get-ClassAst](Get‑ClassAst)
+- [Get-ClassResourceAst](Get‑ClassResourceAst)
 - [Get-LinkLayerAddress](Get‑LinkLayerAddress)
 - [Get-ModuleByVersion](Get‑ModuleByVersion)
 - [Get-ModuleFileSha](Get‑ModuleFileSha)
