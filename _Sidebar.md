@@ -11,6 +11,7 @@
 - [ConvertTo-AnsiString](ConvertTo‑AnsiString)
 - [ConvertTo-DifferenceString](ConvertTo‑DifferenceString)
 - [ConvertTo-RelativePath](ConvertTo‑RelativePath)
+- [Get-ClassAst](Get‑ClassAst)
 - [Get-LinkLayerAddress](Get‑LinkLayerAddress)
 - [Get-ModuleByVersion](Get‑ModuleByVersion)
 - [Get-ModuleFileSha](Get‑ModuleFileSha)
