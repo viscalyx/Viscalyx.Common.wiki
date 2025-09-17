@@ -7,6 +7,7 @@
 ### Commands
 
 - [Assert-IPv4Address](Assert‑IPv4Address)
+- [Clear-AnsiSequence](Clear‑AnsiSequence)
 - [ConvertTo-AnsiSequence](ConvertTo‑AnsiSequence)
 - [ConvertTo-AnsiString](ConvertTo‑AnsiString)
 - [ConvertTo-DifferenceString](ConvertTo‑DifferenceString)
