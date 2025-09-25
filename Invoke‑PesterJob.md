@@ -4,10 +4,11 @@ Runs Pester tests using a job-based approach.
 ## SYNTAX
 
 ```
-Invoke-PesterJob [[-Path] <String[]>] [-RootPath <String>] [-Tag <String[]>] [-ModuleName <String>]
- [-Output <String>] [[-CodeCoveragePath] <String[]>] [-SkipCodeCoverage] [-PassThru] [-EnableSourceLineMapping]
- [-FilterCodeCoverageResult <String[]>] [-ShowError] [-SkipRun] [-BuildScriptPath <String>]
- [-BuildScriptParameter <Hashtable>] [<CommonParameters>]
+Invoke-PesterJob [[-Path] <String[]>] [-RootPath <String>] [-Tag <String[]>] [-TestNameFilter <String[]>]
+ [-ModuleName <String>] [-Output <String>] [[-CodeCoveragePath] <String[]>] [-SkipCodeCoverage] [-PassThru]
+ [-EnableSourceLineMapping] [-FilterCodeCoverageResult <String[]>] [-ShowError] [-SkipRun]
+ [-BuildScriptPath <String>] [-BuildScriptParameter <Hashtable>] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -103,6 +104,24 @@ mapping enabled.
 After running, automatically processes and returns all
 commands that were missed with a reference to the SourceLineNumber in
 SourceFile for all functions and classes.
+
+### EXAMPLE 7
+```
+Invoke-PesterJob -Path './tests/Unit' -TestNameFilter 'Should do something*'
+```
+
+Runs only tests with names matching 'Should do something*' from the
+'tests/Unit' folder.
+This is useful for running specific tests during
+development or debugging.
+
+### EXAMPLE 8
+```
+Invoke-PesterJob -Path './tests/Unit' -TestName @('Should validate input', 'Should handle errors*')
+```
+
+Runs tests with names matching either 'Should validate input' or 'Should handle errors*'
+from the 'tests/Unit' folder using the TestName alias.
 
 ## PARAMETERS
 
@@ -357,6 +376,27 @@ Specifies the tags to filter the Pester tests.
 Type: String[]
 Parameter Sets: (All)
 Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TestNameFilter
+Specifies the test names to filter.
+Tests with names that match any of the
+provided patterns will be executed.
+Supports wildcards and can be used to
+run specific tests.
+This parameter is useful for AI agents and automation
+scenarios that need to focus on specific tests.
+
+```yaml
+Type: String[]
+Parameter Sets: (All)
+Aliases: TestName, Test
 
 Required: False
 Position: Named
