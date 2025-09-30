@@ -1,6 +1,6 @@
 # Welcome to the Viscalyx.Common wiki
 
-<sup>*Viscalyx.Common v0.7.0-preview0001*</sup>
+<sup>*Viscalyx.Common v0.7.0-preview0002*</sup>
 
 Here you will find all the information you need to make use of the Viscalyx.Common.
 
