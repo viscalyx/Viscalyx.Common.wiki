@@ -3,9 +3,16 @@ Pulls the latest changes from the upstream branch, optionally checking out a spe
 
 ## SYNTAX
 
+### Default (Default)
 ```
-Receive-GitBranch [[-BranchName] <String>] [[-UpstreamBranchName] <String>] [[-RemoteName] <String>]
- [-Checkout] [-Rebase] [[-Path] <String>] [-Force] [-WhatIf] [-Confirm]
+Receive-GitBranch [-BranchName <String>] [-UpstreamBranchName <String>] [-RemoteName <String>] [-Rebase]
+ [-Path <String>] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### Checkout
+```
+Receive-GitBranch [-BranchName <String>] [-UpstreamBranchName <String>] [-RemoteName <String>] [-Checkout]
+ [-Rebase] [-Path <String>] [-Force] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
@@ -15,6 +22,10 @@ It can optionally checkout a specified local branch first if the -Checkout switc
 is used.
 When the -Rebase switch is used, it fetches the upstream branch and
 rebases the local branch using the fetched upstream branch instead of merging.
+
+When BranchName and/or RemoteName are specified without -Checkout, the command
+performs a pull from the specified remote branch without switching the current
+branch first.
 
 ## EXAMPLES
 
@@ -27,20 +38,28 @@ Pulls the latest changes into the current branch using the default git pull beha
 
 ### EXAMPLE 2
 ```
+Receive-GitBranch -RemoteName 'upstream' -BranchName 'feature-branch'
+```
+
+Pulls changes from the 'feature-branch' on the 'upstream' remote into the
+current branch without checking out a different branch first.
+
+### EXAMPLE 3
+```
 Receive-GitBranch -Checkout -BranchName 'feature-branch'
 ```
 
 Checks out the 'feature-branch' and pulls the latest changes using the
 default git pull behavior.
 
-### EXAMPLE 3
+### EXAMPLE 4
 ```
 Receive-GitBranch -Rebase
 ```
 
 Fetches the upstream changes and rebases the current branch using the upstream branch.
 
-### EXAMPLE 4
+### EXAMPLE 5
 ```
 Receive-GitBranch -Checkout -BranchName 'feature-branch' -UpstreamBranchName 'develop' -Rebase
 ```
@@ -48,7 +67,7 @@ Receive-GitBranch -Checkout -BranchName 'feature-branch' -UpstreamBranchName 'de
 Checks out the 'feature-branch', fetches changes from the 'develop' upstream
 branch, and rebases the local branch using the upstream 'develop' branch.
 
-### EXAMPLE 5
+### EXAMPLE 6
 ```
 Receive-GitBranch -RemoteName 'upstream' -UpstreamBranchName 'main' -Rebase
 ```
@@ -56,21 +75,24 @@ Receive-GitBranch -RemoteName 'upstream' -UpstreamBranchName 'main' -Rebase
 Fetches changes from the 'main' branch on the 'upstream' remote and rebases
 the current branch using those changes.
 
-### EXAMPLE 6
+### EXAMPLE 7
 ```
 Receive-GitBranch -Path 'C:\repos\MyProject' -Checkout -BranchName 'feature-branch'
 ```
 
-Temporarily changes to the 'C:\repos\MyProject' directory, checks out the
-'feature-branch', pulls the latest changes, and then returns to the original directory.
+Sets the working directory to 'C:\repos\MyProject', checks out the
+'feature-branch', and pulls the latest changes.
 
 ## PARAMETERS
 
 ### -BranchName
-Specifies the name of the local branch.
-If -Checkout is specified, this branch
-will be checked out first.
-If not specified, defaults to 'main'.
+Specifies the name of the branch.
+When used with -Checkout, this branch will
+be checked out first.
+When used without -Checkout, specifies the remote branch
+to pull from.
+If not specified, defaults to '.' which is resolved to the
+current local branch name.
 
 ```yaml
 Type: String
@@ -78,8 +100,8 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 1
-Default value: Main
+Position: Named
+Default value: .
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -90,10 +112,10 @@ By default, the command operates on the current branch.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: (All)
+Parameter Sets: Checkout
 Aliases:
 
-Required: False
+Required: True
 Position: Named
 Default value: False
 Accept pipeline input: False
@@ -120,8 +142,8 @@ Accept wildcard characters: False
 Specifies the path to the git repository directory.
 If not specified,
 uses the current directory.
-When specified, the function will temporarily
-change to this directory to perform git operations.
+When specified, runs the git operations
+in the specified directory.
 
 ```yaml
 Type: String
@@ -129,7 +151,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 4
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -161,7 +183,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 3
+Position: Named
 Default value: Origin
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -180,7 +202,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 2
+Position: Named
 Default value: Main
 Accept pipeline input: False
 Accept wildcard characters: False

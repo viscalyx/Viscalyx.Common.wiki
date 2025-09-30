@@ -86,7 +86,7 @@ The path to the git working directory.
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases:
+Aliases: WorkingDirectory
 
 Required: True
 Position: 1
