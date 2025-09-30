@@ -5,7 +5,7 @@ Creates a new GitHub release tag for the Sampler project.
 
 ```
 New-SamplerGitHubReleaseTag [[-DefaultBranchName] <String>] [[-UpstreamRemoteName] <String>]
- [[-ReleaseTag] <String>] [-SwitchBackToPreviousBranch] [-Force] [-PushTag]
+ [[-ReleaseTag] <String>] [-ReturnToCurrentBranch] [-PushTag] [-Force] 
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -49,7 +49,7 @@ to the 'origin' remote.
 
 ### EXAMPLE 2
 ```
-New-SamplerGitHubReleaseTag -SwitchBackToPreviousBranch
+New-SamplerGitHubReleaseTag -ReturnToCurrentBranch
 ```
 
 Creates a new release tag and switches back to the previous branch.
@@ -123,7 +123,7 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -SwitchBackToPreviousBranch
+### -ReturnToCurrentBranch
 Specifies that the command should switches back to the previous branch after
 creating the release tag.
 
@@ -191,11 +191,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None
+### This function does not accept values over the pipeline.
 ## OUTPUTS
 
+### None
+### This function does not return any objects.
 ## NOTES
-This function requires Git to be installed and accessible from the command
-line.
 
 ## RELATED LINKS
 

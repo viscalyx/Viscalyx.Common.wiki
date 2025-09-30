@@ -50,6 +50,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### System.Int32
+### Accepts integers from the pipeline for processing.
 ## OUTPUTS
 
 ### System.Object[]

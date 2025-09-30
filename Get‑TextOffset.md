@@ -56,9 +56,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None
+### This function does not accept pipeline input.
 ## OUTPUTS
 
-### System.Management.Automation.PSObject
+### System.Management.Automation.PSCustomObject
+### Returns a custom object with ScriptFile, StartOffset, and EndOffset properties, or $null if the text is not found.
 ## NOTES
 
 ## RELATED LINKS

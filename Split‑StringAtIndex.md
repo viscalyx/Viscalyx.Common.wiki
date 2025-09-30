@@ -125,6 +125,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### System.Management.Automation.PSCustomObject
+### Accepts PSCustomObject with Start and End properties from the pipeline.
 ## OUTPUTS
 
 ### System.String[]
